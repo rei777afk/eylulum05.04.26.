@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eylül için</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    background: #0d0a0f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: 'DM Sans', sans-serif;
+    cursor: none;
+  }
+  .cursor {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    font-style: italic;
+    color: rgba(255,180,180,0.7);
+    white-space: nowrap;
+    letter-spacing: 1px;
+    transform: translate(12px, -6px);
+  }
+  .trail-heart {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    animation: trailFade ease-out forwards;
+    user-select: none;
+    line-height: 1;
+  }
+  @keyframes trailFade {
+    0%   { opacity: 0.8; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-18px) scale(0.4); }
+  }
+  .bg-glow {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+    animation: pulse 6s ease-in-out infinite alternate;
+  }
+  .glow-1 { width: 400px; height: 400px; background: rgba(180,60,100,0.15); top: -100px; left: -100px; }
+  .glow-2 { width: 350px; height: 350px; background: rgba(100,60,180,0.12); bottom: -80px; right: -80px; animation-delay: -3s; }
+  @keyframes pulse {
+    from { transform: scale(1); opacity: 0.6; }
+    to { transform: scale(1.2); opacity: 1; }
+  }
+  .hearts-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .heart-fly {
+    position: absolute;
+    bottom: -60px;
+    animation: flyUp linear infinite;
+    opacity: 0;
+    user-select: none;
+  }
+  @keyframes flyUp {
+    0%   { transform: translateY(0) translateX(0) rotate(0deg) scale(1); opacity: 0; }
+    10%  { opacity: 0.7; }
+    50%  { transform: translateY(-45vh) translateX(var(--drift)) rotate(180deg) scale(0.9); opacity: 0.5; }
+    90%  { opacity: 0.2; }
+    100% { transform: translateY(-100vh) translateX(var(--drift2)) rotate(360deg) scale(0.6); opacity: 0; }
+  }
+  .burst-heart {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9997;
+    animation: burst ease-out forwards;
+    user-select: none;
+  }
+  @keyframes burst {
+    0%   { opacity: 1; transform: translate(0,0) scale(1); }
+    100% { opacity: 0; transform: translate(var(--bx), var(--by)) scale(0.3); }
+  }
+  .container {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 60px 40px;
+    max-width: 560px;
+  }
+  .intro {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: rgba(255,150,150,0.5);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    animation: fadeIn 1.5s ease forwards;
+    opacity: 0;
+  }
+  .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(54px,12vw,82px);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1;
+    margin-bottom: 40px;
+    animation: fadeIn 1.5s 0.4s ease forwards;
+    opacity: 0;
+    background: linear-gradient(135deg, #fff 0%, rgba(255,180,180,0.9) 50%, #fff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 36px;
+    animation: fadeIn 1.5s 0.8s ease forwards;
+    opacity: 0;
+  }
+  .divider-line {
+    flex: 1;
+    height: 0.5px;
+    background: linear-gradient(to right, transparent, rgba(255,150,150,0.3), transparent);
+  }
+  .divider-dot { width: 4px; height: 4px; background: rgba(255,150,150,0.5); border-radius: 50%; }
+  .message {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(20px,4.5vw,28px);
+    font-weight: 300;
+    line-height: 1.9;
+    color: rgba(255,255,255,0.88);
+    margin-bottom: 36px;
+    animation: fadeIn 1.5s 1.2s ease forwards;
+    opacity: 0;
+  }
+  .message em { font-style: italic; color: rgba(255,180,180,0.95); }
+
+  .month-badge {
+    display: inline-block;
+    animation: fadeIn 1.5s 1.6s ease forwards;
+    opacity: 0;
+    margin-bottom: 16px;
+  }
+  .month-inner {
+    border: 0.5px solid rgba(255,150,150,0.25);
+    border-radius: 40px;
+    padding: 10px 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .month-icon { font-size: 13px; color: rgba(255,150,150,0.6); }
+  .month-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    font-style: italic;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 1px;
+  }
+  .month-count {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: rgba(255,180,180,0.85);
+  }
+
+  .next-month {
+    animation: fadeIn 1.5s 1.9s ease forwards;
+    opacity: 0;
+    margin-bottom: 36px;
+  }
+  .next-month p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-style: italic;
+    color: rgba(255,255,255,0.22);
+    letter-spacing: 1px;
+  }
+  .next-month span {
+    color: rgba(255,150,150,0.5);
+  }
+
+  .hearts-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    animation: fadeIn 1.5s 2.2s ease forwards;
+    opacity: 0;
+  }
+  .heart { font-size: 16px; animation: heartbeat 2s ease-in-out infinite; }
+  .heart:nth-child(2) { animation-delay: 0.3s; }
+  .heart:nth-child(3) { animation-delay: 0.6s; }
+  @keyframes heartbeat {
+    0%,100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.3); opacity: 1; }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .signature {
+    position: fixed;
+    bottom: 24px; right: 32px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    font-style: italic;
+    color: rgba(255,255,255,0.1);
+    letter-spacing: 1px;
+    animation: fadeIn 2s 2.5s ease forwards;
+    opacity: 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor">05.04.2026</div>
+<div class="bg-glow glow-1"></div>
+<div class="bg-glow glow-2"></div>
+<div class="hearts-bg" id="heartsBg"></div>
+
+<div class="container">
+  <p class="intro">sadece sana</p>
+  <h1 class="name">Eylül'üm</h1>
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-dot"></div>
+    <div class="divider-line"></div>
+  </div>
+  <p class="message">
+    seni çok <em>seviyorum,</em><br>
+    seni <em>sen</em> olduğun için,<br>
+    seni <em>benim</em> olduğun için
+  </p>
+
+  <div class="month-badge">
+    <div class="month-inner">
+      <span class="month-icon">♡</span>
+      <span class="month-text">birlikte</span>
+      <span class="month-count" id="monthCount">— ay</span>
+      <span class="month-text">oldu</span>
+    </div>
+  </div>
+
+  <div class="next-month">
+    <p id="nextMonthText"></p>
+  </div>
+
+  <div class="hearts-row">
+    <span class="heart">♡</span>
+    <span class="heart">♡</span>
+    <span class="heart">♡</span>
+  </div>
+</div>
+
+<div class="signature">05.04.2026 ♡</div>
+
+<script>
+  const cursor = document.getElementById('cursor');
+
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    spawnTrail(e.clientX, e.clientY);
+  });
+
+  const trailSymbols = ['♡','♥','❤'];
+  const trailColors = ['rgba(255,150,150,0.8)','rgba(255,180,200,0.7)','rgba(220,120,160,0.7)','rgba(255,200,210,0.65)'];
+  let lastTrail = 0;
+
+  function spawnTrail(x, y) {
+    const now = Date.now();
+    if (now - lastTrail < 60) return;
+    lastTrail = now;
+    const t = document.createElement('div');
+    t.className = 'trail-heart';
+    const size = Math.random() * 10 + 8;
+    t.textContent = trailSymbols[Math.floor(Math.random() * trailSymbols.length)];
+    t.style.cssText = `left:${x - size/2}px;top:${y - size/2}px;font-size:${size}px;color:${trailColors[Math.floor(Math.random()*trailColors.length)]};animation-duration:${Math.random()*0.3+0.5}s;`;
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 800);
+  }
+
+  document.addEventListener('click', e => {
+    const symbols = ['♡','♥','❤'];
+    const colors = ['rgba(255,150,150,0.9)','rgba(255,180,200,0.85)','rgba(220,120,160,0.8)','rgba(255,220,230,0.75)'];
+    for (let i = 0; i < 10; i++) {
+      const h = document.createElement('div');
+      h.className = 'burst-heart';
+      const angle = (i / 10) * 360;
+      const dist = Math.random() * 80 + 40;
+      const rad = angle * Math.PI / 180;
+      const bx = Math.cos(rad) * dist;
+      const by = Math.sin(rad) * dist;
+      const size = Math.random() * 14 + 10;
+      const dur = Math.random() * 0.4 + 0.5;
+      h.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      h.style.cssText = `left:${e.clientX - size/2}px;top:${e.clientY - size/2}px;font-size:${size}px;color:${colors[Math.floor(Math.random()*colors.length)]};--bx:${bx}px;--by:${by}px;animation-duration:${dur}s;`;
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), dur * 1000);
+    }
+  });
+
+  const bg = document.getElementById('heartsBg');
+  const flySymbols = ['♡','♥','❤','♡','♡'];
+  const flyColors = ['rgba(255,150,150,0.55)','rgba(255,180,200,0.45)','rgba(220,120,160,0.4)','rgba(255,200,210,0.35)','rgba(180,100,140,0.4)'];
+
+  function createHeart() {
+    const h = document.createElement('div');
+    h.className = 'heart-fly';
+    h.textContent = flySymbols[Math.floor(Math.random() * flySymbols.length)];
+    const size = Math.random() * 18 + 10;
+    const left = Math.random() * 100;
+    const duration = Math.random() * 8 + 6;
+    const delay = Math.random() * 4;
+    const drift = (Math.random() - 0.5) * 80;
+    const drift2 = (Math.random() - 0.5) * 120;
+    h.style.cssText = `left:${left}%;font-size:${size}px;color:${flyColors[Math.floor(Math.random()*flyColors.length)]};animation-duration:${duration}s;animation-delay:${delay}s;--drift:${drift}px;--drift2:${drift2}px;`;
+    bg.appendChild(h);
+    setTimeout(() => h.remove(), (duration + delay) * 1000);
+  }
+
+  for (let i = 0; i < 20; i++) setTimeout(createHeart, i * 300);
+  setInterval(createHeart, 600);
+
+  function calcDates() {
+    const start = new Date('2026-04-05');
+    const now = new Date();
+
+    let months = (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth());
+    if (now.getDate() < 5) months--;
+    if (months < 0) months = 0;
+
+    const el = document.getElementById('monthCount');
+    if (months === 0) {
+      el.closest('.month-inner').innerHTML = `<span style="color:rgba(255,150,150,0.6);">♡</span><span style="font-family:'Cormorant Garamond',serif;font-size:14px;font-style:italic;color:rgba(255,255,255,0.4);letter-spacing:1px;">ilk ayımıza doğru</span>`;
+    } else {
+      el.textContent = months + ' ay';
+    }
+
+    const nextMonthDate = new Date(start);
+    nextMonthDate.setMonth(start.getMonth() + months + 1);
+    const diff = nextMonthDate - now;
+    const daysLeft = Math.ceil(diff / (1000 * 60 * 60 * 24));
+
+    const day = String(nextMonthDate.getDate()).padStart(2,'0');
+    const month = String(nextMonthDate.getMonth()+1).padStart(2,'0');
+    const year = nextMonthDate.getFullYear();
+    const dateStr = `${day}.${month}.${year}`;
+
+    const nextEl = document.getElementById('nextMonthText');
+    if (daysLeft <= 0) {
+      nextEl.innerHTML = `bugün <span>${months+1}. ayımız</span> ♡`;
+    } else if (daysLeft === 1) {
+      nextEl.innerHTML = `yarın <span>${months+1}. ayımıza</span> giriyoruz ♡`;
+    } else {
+      nextEl.innerHTML = `<span>${dateStr}</span>'de ${months+1}. ayımıza giriyoruz — <span>${daysLeft} gün kaldı</span>`;
+    }
+  }
+  calcDates();
+</script>
+</body>
+</html>
